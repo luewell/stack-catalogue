@@ -19,8 +19,16 @@ line holding only {snippet:<name>}. Those are inserted here too.
 Each file under entries/tunnels/ is one tunnel adapter that "stack share" can
 run. They are checked here as Stack checks them and served, in file order,
 under "tunnels", which binaries older than the field ignore.
+
+A type whose releases its vendor resolver reads from the publisher names the
+publisher's OpenPGP keys under "defaults.signatures". They are served once, by
+resolver name, under "resolver_signatures", which binaries older than the field
+ignore: an entry is copied into stack.lock and the resolution cache, and the
+keys do not belong there.
 """
 
+import base64
+import hashlib
 import json
 import re
 import sys
@@ -112,6 +120,15 @@ TUNNEL_SHAPE = {"name": str, "summary": str, "default": bool, "requires": [str],
                 "executable": {"install": str, "system": [str], "paths": {"*": [str]}},
                 "modes": [TUNNEL_MODE_SHAPE]}
 SHAPE_NAMES = {str: "a string", bool: "true or false"}
+# What Stack verifies (catalogue.SignatureDetached, catalogue.SignatureClearsigned).
+SIGNATURE_FORMATS = ("openpgp-detached", "openpgp-clearsigned")
+SIGNATURE_SHAPE = {"format": str, "signers": [{"fingerprint": str, "key": str}], "signed_since": str}
+# The oldest release a publisher signed; older ones install on checksums alone.
+SIGNED_SINCE = re.compile(r"[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z]+)?")
+KEY_FINGERPRINT = re.compile(r"[0-9A-F]{40}|[0-9A-F]{64}")
+KEY_BEGIN = "-----BEGIN PGP PUBLIC KEY BLOCK-----"
+KEY_END = "-----END PGP PUBLIC KEY BLOCK-----"
+PUBLIC_KEY_TAG = 6
 
 
 def expand(value, version):
@@ -624,6 +641,84 @@ def tunnel_problems(adapter, source, internal_types):
     return problems
 
 
+def armored_packets(armored):
+    """The bytes of an armored OpenPGP block, or None when it is not one."""
+    lines = armored.strip().splitlines()
+    if len(lines) < 3 or lines[0] != KEY_BEGIN or lines[-1] != KEY_END:
+        return None
+    body = lines[1:-1]
+    if "" not in body:
+        return None
+    encoded = [line for line in body[body.index("") + 1:] if not line.startswith("=")]
+    try:
+        return base64.b64decode("".join(encoded), validate=True)
+    except ValueError:
+        return None
+
+
+def primary_fingerprint(packets):
+    """The fingerprint of the public key packet a key begins with, or None."""
+    if len(packets) < 2 or not packets[0] & 0x80:
+        return None
+    if packets[0] & 0x40:
+        tag, first = packets[0] & 0x3F, packets[1]
+        if first < 192:
+            start, length = 2, first
+        elif first < 224 and len(packets) > 2:
+            start, length = 3, ((first - 192) << 8) + packets[2] + 192
+        elif first == 255 and len(packets) > 5:
+            start, length = 6, int.from_bytes(packets[2:6], "big")
+        else:
+            return None
+    else:
+        tag, size = (packets[0] >> 2) & 0x0F, {0: 1, 1: 2, 2: 4}.get(packets[0] & 0x03)
+        if size is None:
+            return None
+        start, length = 1 + size, int.from_bytes(packets[1:1 + size], "big")
+    body = packets[start:start + length]
+    if tag != PUBLIC_KEY_TAG or len(body) != length or not body:
+        return None
+    if body[0] == 4:
+        return hashlib.sha1(b"\x99" + length.to_bytes(2, "big") + body).hexdigest().upper()
+    if body[0] == 6:
+        return hashlib.sha256(b"\x9b" + length.to_bytes(4, "big") + body).hexdigest().upper()
+    return None
+
+
+def signature_problems(signatures, resolver, source):
+    """A type's publisher keys, checked as far as fingerprints go; Stack reads the rest."""
+    where = f"{source}: defaults.signatures"
+    if not resolver:
+        return [f"{where} is declared without a resolver to verify with"]
+    problems = shape_problems(signatures, SIGNATURE_SHAPE, where)
+    if problems:
+        return problems
+    if "signed_since" in signatures and not SIGNED_SINCE.fullmatch(signatures["signed_since"]):
+        problems.append(f"{where}.signed_since must be an exact release such as 1.2.0")
+    if signatures.get("format") not in SIGNATURE_FORMATS:
+        problems.append(f"{where}.format must be one of {', '.join(SIGNATURE_FORMATS)}")
+    signers = signatures.get("signers", [])
+    if not signers:
+        problems.append(f"{where} lists no signer")
+    listed = set()
+    for signer in signers:
+        fingerprint = signer.get("fingerprint", "")
+        if not KEY_FINGERPRINT.fullmatch(fingerprint):
+            problems.append(f"{where}: {fingerprint!r} is not an uppercase hexadecimal fingerprint")
+            continue
+        if fingerprint in listed:
+            problems.append(f"{where} lists {fingerprint} twice")
+        listed.add(fingerprint)
+        packets = armored_packets(signer.get("key", ""))
+        if packets is None:
+            problems.append(f"{where}: the key of {fingerprint} is not an armored public key block")
+            continue
+        found = primary_fingerprint(packets)
+        if found != fingerprint:
+            problems.append(f"{where}: the key listed as {fingerprint} begins with key {found}")
+    return problems
+
+
 def tunnel_adapters(services):
     internal_types = {service["type"] for service in services if service.get("kind") == "internal"}
     adapters = []
@@ -651,6 +746,7 @@ def main() -> int:
 
     services = []
     seen = {}
+    resolver_signatures = {}
     for source in sources:
         try:
             parsed = json.loads(source.read_text())
@@ -663,6 +759,17 @@ def main() -> int:
         if problems:
             return 1
         defaults = document.get("defaults", {})
+        signatures = defaults.pop("signatures", None)
+        if signatures is not None:
+            resolver = defaults.get("resolver")
+            problems = signature_problems(signatures, resolver, source)
+            if not problems and resolver in resolver_signatures:
+                problems = [f"{source}: the keys of resolver {resolver} are also declared elsewhere"]
+            for problem in problems:
+                print(problem, file=sys.stderr)
+            if problems:
+                return 1
+            resolver_signatures[resolver] = signatures
 
         problems = excluded(document, source)
         if not problems:
@@ -675,6 +782,10 @@ def main() -> int:
 
         for entry in document.get("services", []):
             version = entry.get("version")
+            if "signatures" in entry:
+                print(f"{source}: {version} states signatures, which belong in defaults",
+                      file=sys.stderr)
+                return 1
             if defaults and not version:
                 print(f"{source}: an entry has no version to expand its defaults with",
                       file=sys.stderr)
@@ -723,6 +834,7 @@ def main() -> int:
         "generated_from": [str(source) for source in sources],
         "services": services,
         "tunnels": tunnels,
+        "resolver_signatures": resolver_signatures,
     }
 
     rendered = json.dumps(combined, indent=2) + "\n"

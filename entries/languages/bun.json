@@ -5,6 +5,16 @@
     "category": "language",
     "summary": "Bun, a JavaScript runtime and package manager.",
     "resolver": "github.com/oven-sh/bun",
+    "signatures": {
+      "format": "openpgp-clearsigned",
+      "signers": [
+        {
+          "fingerprint": "F3DCC08A8572C0749B3E18888EAB4D40A7B22B59",
+          "key": "-----BEGIN PGP PUBLIC KEY BLOCK-----\n\nmDMEY9GQFhYJKwYBBAHaRw8BAQdAkppAqaXl0RkROz6NfdvlwYd2UuUVfHLk2NNY\nIzEdnT+0GVJvYm9idW4gPHJvYm9idW5Ab3Zlbi5zaD6IkwQTFgoAOxYhBPPcwIqF\ncsB0mz4YiI6rTUCnsitZBQJj0ZAWAhsDBQsJCAcCAiICBhUKCQgLAgQWAgMBAh4H\nAheAAAoJEI6rTUCnsitZ96UBAMvwCLD6Ud1RZkpvvnGUU+idHt2hcNmYU2d0XxDI\nHQ0rAQCA9VFOtjZefQkfhDzgIgnEEdSFXaMiyY+D+LP8awNMCrg4BGPRkBYSCisG\nAQQBl1UBBQEBB0BpfePYSOEx8PihYkNXjlK5YT89CGHjEK5etleaB9i6OwMBCAeI\neAQYFgoAIBYhBPPcwIqFcsB0mz4YiI6rTUCnsitZBQJj0ZAWAhsMAAoJEI6rTUCn\nsitZvhAA/j4SQxOCLheRG86A2181WAP4qLS1qxSw+fCf28DgiPfbAQCL0kcel+M9\nqbRIlMnwn6TwlQgN9w1qqlSnA9CbKXT9Aw==\n=dGV6\n-----END PGP PUBLIC KEY BLOCK-----\n"
+        }
+      ],
+      "signed_since": "0.5.3"
+    },
     "every_platform": {
       "archive": "zip",
       "paths": [
