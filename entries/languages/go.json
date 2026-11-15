@@ -5,6 +5,10 @@
     "category": "language",
     "summary": "The Go toolchain, with go and gofmt.",
     "resolver": "go.dev",
+    "signatures": {
+      "format": "go-checksum-database",
+      "checksum_database": "sum.golang.org+033de0ae+Ac4zctda0e5eza+HJyk9SxEdh+s3Ux18htTTAD8OuAn8"
+    },
     "every_platform": {
       "archive": "tar.gz",
       "paths": [

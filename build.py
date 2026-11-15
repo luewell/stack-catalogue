@@ -21,7 +21,8 @@ run. They are checked here as Stack checks them and served, in file order,
 under "tunnels", which binaries older than the field ignore.
 
 A type whose releases its vendor resolver reads from the publisher names the
-publisher's OpenPGP keys under "defaults.signatures". They are served once, by
+publisher's OpenPGP keys, or the verifier key of the Go checksum database its
+releases are proven by, under "defaults.signatures". They are served once, by
 resolver name, under "resolver_signatures", which binaries older than the field
 ignore: an entry is copied into stack.lock and the resolution cache, and the
 keys do not belong there.
@@ -120,9 +121,17 @@ TUNNEL_SHAPE = {"name": str, "summary": str, "default": bool, "requires": [str],
                 "executable": {"install": str, "system": [str], "paths": {"*": [str]}},
                 "modes": [TUNNEL_MODE_SHAPE]}
 SHAPE_NAMES = {str: "a string", bool: "true or false"}
-# What Stack verifies (catalogue.SignatureDetached, catalogue.SignatureClearsigned).
-SIGNATURE_FORMATS = ("openpgp-detached", "openpgp-clearsigned")
-SIGNATURE_SHAPE = {"format": str, "signers": [{"fingerprint": str, "key": str}], "signed_since": str}
+# What Stack verifies (catalogue.SignatureDetached, catalogue.SignatureClearsigned,
+# catalogue.SignatureChecksumDatabase).
+OPENPGP_FORMATS = ("openpgp-detached", "openpgp-clearsigned")
+CHECKSUM_DATABASE_FORMAT = "go-checksum-database"
+SIGNATURE_FORMATS = OPENPGP_FORMATS + (CHECKSUM_DATABASE_FORMAT,)
+SIGNATURE_SHAPE = {"format": str, "signers": [{"fingerprint": str, "key": str}], "signed_since": str,
+                   "checksum_database": str}
+# A verifier key as GOSUMDB takes it: <host name>+<8 hex digits key hash>+<base64 key>.
+# Stack checks the key hash and algorithm when it reads it.
+CHECKSUM_DATABASE_KEY = re.compile(
+    r"[a-z0-9]([a-z0-9-]*[a-z0-9])?(\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)+\+[0-9a-f]{8}\+[A-Za-z0-9+/]+=*")
 # The oldest release a publisher signed; older ones install on checksums alone.
 SIGNED_SINCE = re.compile(r"[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z]+)?")
 KEY_FINGERPRINT = re.compile(r"[0-9A-F]{40}|[0-9A-F]{64}")
@@ -693,10 +702,14 @@ def signature_problems(signatures, resolver, source):
     problems = shape_problems(signatures, SIGNATURE_SHAPE, where)
     if problems:
         return problems
-    if "signed_since" in signatures and not SIGNED_SINCE.fullmatch(signatures["signed_since"]):
-        problems.append(f"{where}.signed_since must be an exact release such as 1.2.0")
     if signatures.get("format") not in SIGNATURE_FORMATS:
         problems.append(f"{where}.format must be one of {', '.join(SIGNATURE_FORMATS)}")
+    if signatures.get("format") == CHECKSUM_DATABASE_FORMAT:
+        return problems + checksum_database_problems(signatures, where)
+    if "checksum_database" in signatures:
+        problems.append(f"{where}.checksum_database is only for the {CHECKSUM_DATABASE_FORMAT} format")
+    if "signed_since" in signatures and not SIGNED_SINCE.fullmatch(signatures["signed_since"]):
+        problems.append(f"{where}.signed_since must be an exact release such as 1.2.0")
     signers = signatures.get("signers", [])
     if not signers:
         problems.append(f"{where} lists no signer")
@@ -716,6 +729,15 @@ def signature_problems(signatures, resolver, source):
         found = primary_fingerprint(packets)
         if found != fingerprint:
             problems.append(f"{where}: the key listed as {fingerprint} begins with key {found}")
+    return problems
+
+
+def checksum_database_problems(signatures, where):
+    problems = [f"{where}.{field} is not for the {CHECKSUM_DATABASE_FORMAT} format"
+                for field in ("signers", "signed_since") if field in signatures]
+    if not CHECKSUM_DATABASE_KEY.fullmatch(signatures.get("checksum_database", "")):
+        problems.append(f"{where}.checksum_database must be a verifier key such as "
+                        "sum.golang.org+033de0ae+<base64 key>")
     return problems
 
 

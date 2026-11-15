@@ -6333,6 +6333,10 @@
       ],
       "signed_since": "0.5.3"
     },
+    "go.dev": {
+      "format": "go-checksum-database",
+      "checksum_database": "sum.golang.org+033de0ae+Ac4zctda0e5eza+HJyk9SxEdh+s3Ux18htTTAD8OuAn8"
+    },
     "nodejs.org": {
       "format": "openpgp-detached",
       "signers": [
