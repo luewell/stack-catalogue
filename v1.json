@@ -3075,7 +3075,7 @@
           "name": "PHP-FPM",
           "title": "PHP",
           "directory": "php-fpm",
-          "config": "; #stack-generated\n[global]\ndaemonize = no\nerror_log = /dev/stderr\nlog_limit = 65536\n\n[www]\nlisten = ${STACK_LISTEN}\nlisten.mode = 0600\npm = ondemand\npm.max_children = 5\npm.process_idle_timeout = 10s\ncatch_workers_output = yes\ndecorate_workers_output = no\nphp_value[log_errors] = On\nclear_env = no\n",
+          "config": "; #stack-generated\n[global]\ndaemonize = no\nerror_log = /dev/stderr\nlog_limit = 65536\n\n[www]\nlisten = ${STACK_LISTEN}\nlisten.mode = 0600\npm = ondemand\npm.max_children = 5\npm.process_idle_timeout = 10s\ncatch_workers_output = yes\ndecorate_workers_output = no\nslowlog = /dev/stderr\nphp_value[log_errors] = On\nclear_env = no\n",
           "config_name": "pool",
           "marker": "#stack-generated",
           "arguments": [
@@ -3103,6 +3103,35 @@
             "environment": [
               "PHP_FCGI_MAX_REQUESTS=0"
             ]
+          },
+          "site_config": {
+            "syntax": "ini",
+            "suffix": ".conf",
+            "accepted": [
+              "pm",
+              "pm.max_children",
+              "pm.start_servers",
+              "pm.min_spare_servers",
+              "pm.max_spare_servers",
+              "pm.max_spawn_rate",
+              "pm.process_idle_timeout",
+              "pm.max_requests",
+              "request_terminate_timeout",
+              "request_terminate_timeout_track_finished",
+              "request_slowlog_timeout",
+              "request_slowlog_trace_depth",
+              "rlimit_files",
+              "process.priority"
+            ],
+            "includes": [
+              "include"
+            ],
+            "runtime_settings": [
+              "php_value",
+              "php_admin_value",
+              "php_flag",
+              "php_admin_flag"
+            ]
           }
         },
         "workspace_clone": [
@@ -3121,6 +3150,11 @@
           "title": "PHP settings from the repository",
           "yaml": "group: shop\nruntimes:\n  php:\n    version: \"8.4\"\n    config: [config/php.ini]\nsites:\n  - {name: app, type: php}\n",
           "gives": "Gives https://app.shop.test, served from public/ through PHP-FPM, and php in the shell; PHP-FPM and the shell's php both read config/php.ini after the engine's own settings."
+        },
+        {
+          "title": "PHP-FPM pool settings from the repository",
+          "yaml": "group: shop\nruntimes:\n  php: \"8.4\"\nsites:\n  - name: app\n    type: laravel\n    server_config: [config/php-fpm.conf]\n",
+          "gives": "Gives https://app.shop.test, served from public/ through a PHP-FPM pool that applies the pool directives in config/php-fpm.conf after Stack's own, such as request_terminate_timeout = 60s. pm = dynamic also needs pm.max_children, pm.start_servers, pm.min_spare_servers and pm.max_spare_servers, with pm.start_servers between the two spare limits, or PHP-FPM refuses the pool. PHP settings stay in runtimes.php.config."
         }
       ]
     },
@@ -3256,7 +3290,7 @@
           "name": "PHP-FPM",
           "title": "PHP",
           "directory": "php-fpm",
-          "config": "; #stack-generated\n[global]\ndaemonize = no\nerror_log = /dev/stderr\nlog_limit = 65536\n\n[www]\nlisten = ${STACK_LISTEN}\nlisten.mode = 0600\npm = ondemand\npm.max_children = 5\npm.process_idle_timeout = 10s\ncatch_workers_output = yes\ndecorate_workers_output = no\nphp_value[log_errors] = On\nclear_env = no\n",
+          "config": "; #stack-generated\n[global]\ndaemonize = no\nerror_log = /dev/stderr\nlog_limit = 65536\n\n[www]\nlisten = ${STACK_LISTEN}\nlisten.mode = 0600\npm = ondemand\npm.max_children = 5\npm.process_idle_timeout = 10s\ncatch_workers_output = yes\ndecorate_workers_output = no\nslowlog = /dev/stderr\nphp_value[log_errors] = On\nclear_env = no\n",
           "config_name": "pool",
           "marker": "#stack-generated",
           "arguments": [
@@ -3284,6 +3318,35 @@
             "environment": [
               "PHP_FCGI_MAX_REQUESTS=0"
             ]
+          },
+          "site_config": {
+            "syntax": "ini",
+            "suffix": ".conf",
+            "accepted": [
+              "pm",
+              "pm.max_children",
+              "pm.start_servers",
+              "pm.min_spare_servers",
+              "pm.max_spare_servers",
+              "pm.max_spawn_rate",
+              "pm.process_idle_timeout",
+              "pm.max_requests",
+              "request_terminate_timeout",
+              "request_terminate_timeout_track_finished",
+              "request_slowlog_timeout",
+              "request_slowlog_trace_depth",
+              "rlimit_files",
+              "process.priority"
+            ],
+            "includes": [
+              "include"
+            ],
+            "runtime_settings": [
+              "php_value",
+              "php_admin_value",
+              "php_flag",
+              "php_admin_flag"
+            ]
           }
         },
         "workspace_clone": [
@@ -3302,6 +3365,11 @@
           "title": "PHP settings from the repository",
           "yaml": "group: shop\nruntimes:\n  php:\n    version: \"8.4\"\n    config: [config/php.ini]\nsites:\n  - {name: app, type: php}\n",
           "gives": "Gives https://app.shop.test, served from public/ through PHP-FPM, and php in the shell; PHP-FPM and the shell's php both read config/php.ini after the engine's own settings."
+        },
+        {
+          "title": "PHP-FPM pool settings from the repository",
+          "yaml": "group: shop\nruntimes:\n  php: \"8.4\"\nsites:\n  - name: app\n    type: laravel\n    server_config: [config/php-fpm.conf]\n",
+          "gives": "Gives https://app.shop.test, served from public/ through a PHP-FPM pool that applies the pool directives in config/php-fpm.conf after Stack's own, such as request_terminate_timeout = 60s. pm = dynamic also needs pm.max_children, pm.start_servers, pm.min_spare_servers and pm.max_spare_servers, with pm.start_servers between the two spare limits, or PHP-FPM refuses the pool. PHP settings stay in runtimes.php.config."
         }
       ],
       "image": {
@@ -3463,7 +3531,7 @@
           "name": "PHP-FPM",
           "title": "PHP",
           "directory": "php-fpm",
-          "config": "; #stack-generated\n[global]\ndaemonize = no\nerror_log = /dev/stderr\nlog_limit = 65536\n\n[www]\nlisten = ${STACK_LISTEN}\nlisten.mode = 0600\npm = ondemand\npm.max_children = 5\npm.process_idle_timeout = 10s\ncatch_workers_output = yes\ndecorate_workers_output = no\nphp_value[log_errors] = On\nclear_env = no\n",
+          "config": "; #stack-generated\n[global]\ndaemonize = no\nerror_log = /dev/stderr\nlog_limit = 65536\n\n[www]\nlisten = ${STACK_LISTEN}\nlisten.mode = 0600\npm = ondemand\npm.max_children = 5\npm.process_idle_timeout = 10s\ncatch_workers_output = yes\ndecorate_workers_output = no\nslowlog = /dev/stderr\nphp_value[log_errors] = On\nclear_env = no\n",
           "config_name": "pool",
           "marker": "#stack-generated",
           "arguments": [
@@ -3491,6 +3559,35 @@
             "environment": [
               "PHP_FCGI_MAX_REQUESTS=0"
             ]
+          },
+          "site_config": {
+            "syntax": "ini",
+            "suffix": ".conf",
+            "accepted": [
+              "pm",
+              "pm.max_children",
+              "pm.start_servers",
+              "pm.min_spare_servers",
+              "pm.max_spare_servers",
+              "pm.max_spawn_rate",
+              "pm.process_idle_timeout",
+              "pm.max_requests",
+              "request_terminate_timeout",
+              "request_terminate_timeout_track_finished",
+              "request_slowlog_timeout",
+              "request_slowlog_trace_depth",
+              "rlimit_files",
+              "process.priority"
+            ],
+            "includes": [
+              "include"
+            ],
+            "runtime_settings": [
+              "php_value",
+              "php_admin_value",
+              "php_flag",
+              "php_admin_flag"
+            ]
           }
         },
         "workspace_clone": [
@@ -3509,6 +3606,11 @@
           "title": "PHP settings from the repository",
           "yaml": "group: shop\nruntimes:\n  php:\n    version: \"8.4\"\n    config: [config/php.ini]\nsites:\n  - {name: app, type: php}\n",
           "gives": "Gives https://app.shop.test, served from public/ through PHP-FPM, and php in the shell; PHP-FPM and the shell's php both read config/php.ini after the engine's own settings."
+        },
+        {
+          "title": "PHP-FPM pool settings from the repository",
+          "yaml": "group: shop\nruntimes:\n  php: \"8.4\"\nsites:\n  - name: app\n    type: laravel\n    server_config: [config/php-fpm.conf]\n",
+          "gives": "Gives https://app.shop.test, served from public/ through a PHP-FPM pool that applies the pool directives in config/php-fpm.conf after Stack's own, such as request_terminate_timeout = 60s. pm = dynamic also needs pm.max_children, pm.start_servers, pm.min_spare_servers and pm.max_spare_servers, with pm.start_servers between the two spare limits, or PHP-FPM refuses the pool. PHP settings stay in runtimes.php.config."
         }
       ]
     },
@@ -3644,7 +3746,7 @@
           "name": "PHP-FPM",
           "title": "PHP",
           "directory": "php-fpm",
-          "config": "; #stack-generated\n[global]\ndaemonize = no\nerror_log = /dev/stderr\nlog_limit = 65536\n\n[www]\nlisten = ${STACK_LISTEN}\nlisten.mode = 0600\npm = ondemand\npm.max_children = 5\npm.process_idle_timeout = 10s\ncatch_workers_output = yes\ndecorate_workers_output = no\nphp_value[log_errors] = On\nclear_env = no\n",
+          "config": "; #stack-generated\n[global]\ndaemonize = no\nerror_log = /dev/stderr\nlog_limit = 65536\n\n[www]\nlisten = ${STACK_LISTEN}\nlisten.mode = 0600\npm = ondemand\npm.max_children = 5\npm.process_idle_timeout = 10s\ncatch_workers_output = yes\ndecorate_workers_output = no\nslowlog = /dev/stderr\nphp_value[log_errors] = On\nclear_env = no\n",
           "config_name": "pool",
           "marker": "#stack-generated",
           "arguments": [
@@ -3672,6 +3774,35 @@
             "environment": [
               "PHP_FCGI_MAX_REQUESTS=0"
             ]
+          },
+          "site_config": {
+            "syntax": "ini",
+            "suffix": ".conf",
+            "accepted": [
+              "pm",
+              "pm.max_children",
+              "pm.start_servers",
+              "pm.min_spare_servers",
+              "pm.max_spare_servers",
+              "pm.max_spawn_rate",
+              "pm.process_idle_timeout",
+              "pm.max_requests",
+              "request_terminate_timeout",
+              "request_terminate_timeout_track_finished",
+              "request_slowlog_timeout",
+              "request_slowlog_trace_depth",
+              "rlimit_files",
+              "process.priority"
+            ],
+            "includes": [
+              "include"
+            ],
+            "runtime_settings": [
+              "php_value",
+              "php_admin_value",
+              "php_flag",
+              "php_admin_flag"
+            ]
           }
         },
         "workspace_clone": [
@@ -3690,6 +3821,11 @@
           "title": "PHP settings from the repository",
           "yaml": "group: shop\nruntimes:\n  php:\n    version: \"8.4\"\n    config: [config/php.ini]\nsites:\n  - {name: app, type: php}\n",
           "gives": "Gives https://app.shop.test, served from public/ through PHP-FPM, and php in the shell; PHP-FPM and the shell's php both read config/php.ini after the engine's own settings."
+        },
+        {
+          "title": "PHP-FPM pool settings from the repository",
+          "yaml": "group: shop\nruntimes:\n  php: \"8.4\"\nsites:\n  - name: app\n    type: laravel\n    server_config: [config/php-fpm.conf]\n",
+          "gives": "Gives https://app.shop.test, served from public/ through a PHP-FPM pool that applies the pool directives in config/php-fpm.conf after Stack's own, such as request_terminate_timeout = 60s. pm = dynamic also needs pm.max_children, pm.start_servers, pm.min_spare_servers and pm.max_spare_servers, with pm.start_servers between the two spare limits, or PHP-FPM refuses the pool. PHP settings stay in runtimes.php.config."
         }
       ]
     },
@@ -3825,7 +3961,7 @@
           "name": "PHP-FPM",
           "title": "PHP",
           "directory": "php-fpm",
-          "config": "; #stack-generated\n[global]\ndaemonize = no\nerror_log = /dev/stderr\nlog_limit = 65536\n\n[www]\nlisten = ${STACK_LISTEN}\nlisten.mode = 0600\npm = ondemand\npm.max_children = 5\npm.process_idle_timeout = 10s\ncatch_workers_output = yes\ndecorate_workers_output = no\nphp_value[log_errors] = On\nclear_env = no\n",
+          "config": "; #stack-generated\n[global]\ndaemonize = no\nerror_log = /dev/stderr\nlog_limit = 65536\n\n[www]\nlisten = ${STACK_LISTEN}\nlisten.mode = 0600\npm = ondemand\npm.max_children = 5\npm.process_idle_timeout = 10s\ncatch_workers_output = yes\ndecorate_workers_output = no\nslowlog = /dev/stderr\nphp_value[log_errors] = On\nclear_env = no\n",
           "config_name": "pool",
           "marker": "#stack-generated",
           "arguments": [
@@ -3853,6 +3989,35 @@
             "environment": [
               "PHP_FCGI_MAX_REQUESTS=0"
             ]
+          },
+          "site_config": {
+            "syntax": "ini",
+            "suffix": ".conf",
+            "accepted": [
+              "pm",
+              "pm.max_children",
+              "pm.start_servers",
+              "pm.min_spare_servers",
+              "pm.max_spare_servers",
+              "pm.max_spawn_rate",
+              "pm.process_idle_timeout",
+              "pm.max_requests",
+              "request_terminate_timeout",
+              "request_terminate_timeout_track_finished",
+              "request_slowlog_timeout",
+              "request_slowlog_trace_depth",
+              "rlimit_files",
+              "process.priority"
+            ],
+            "includes": [
+              "include"
+            ],
+            "runtime_settings": [
+              "php_value",
+              "php_admin_value",
+              "php_flag",
+              "php_admin_flag"
+            ]
           }
         },
         "workspace_clone": [
@@ -3871,6 +4036,11 @@
           "title": "PHP settings from the repository",
           "yaml": "group: shop\nruntimes:\n  php:\n    version: \"8.4\"\n    config: [config/php.ini]\nsites:\n  - {name: app, type: php}\n",
           "gives": "Gives https://app.shop.test, served from public/ through PHP-FPM, and php in the shell; PHP-FPM and the shell's php both read config/php.ini after the engine's own settings."
+        },
+        {
+          "title": "PHP-FPM pool settings from the repository",
+          "yaml": "group: shop\nruntimes:\n  php: \"8.4\"\nsites:\n  - name: app\n    type: laravel\n    server_config: [config/php-fpm.conf]\n",
+          "gives": "Gives https://app.shop.test, served from public/ through a PHP-FPM pool that applies the pool directives in config/php-fpm.conf after Stack's own, such as request_terminate_timeout = 60s. pm = dynamic also needs pm.max_children, pm.start_servers, pm.min_spare_servers and pm.max_spare_servers, with pm.start_servers between the two spare limits, or PHP-FPM refuses the pool. PHP settings stay in runtimes.php.config."
         }
       ]
     },
