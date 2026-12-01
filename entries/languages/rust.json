@@ -78,7 +78,7 @@
         "gives": "Gives cargo, rustc, rustdoc, rustfmt, cargo-fmt, cargo-clippy and clippy-driver, plus rust-analyzer, in the shell."
       },
       {
-        "title": "Laravel for Rust application",
+        "title": "Laravel Rust application",
         "yaml": "group: shop\nruntimes:\n  rust: \"1.100\"\n  node: \"24\"\nservices:\n  - {name: db, type: postgres, version: \"18\"}\nsites:\n  - {name: app, type: laravel-rust}\n",
         "gives": "Gives https://app.shop.test from npm run dev (server, queue worker, Vite), or from cargo run when package.json has no dev script, with SERVER_HOST, SERVER_PORT, APP_URL and DATABASE_URL set, and cargo, rustc, node and npm in the shell."
       }
@@ -90,15 +90,19 @@
       },
       {
         "name": "laravel_rust_build",
-        "text": "Laravel for Rust needs Rust 1.99 or later. The first start of a laravel-rust site may take up to 10 minutes while Cargo builds it, and a request that wakes the site waits as long."
+        "text": "Laravel Rust needs Rust 1.99 or later. The first start of a laravel-rust site may take up to 10 minutes while Cargo builds it, and a request that wakes the site waits as long."
       },
       {
         "name": "laravel_rust_proxies",
-        "text": "Laravel for Rust trusts no proxy by default, so a request through Stack's proxy does not count as https until src/app.rs calls trust_proxies([\"127.0.0.1\", \"::1\"])."
+        "text": "Laravel Rust trusts no proxy by default, so a request through Stack's proxy does not count as https until src/app.rs calls trust_proxies([\"127.0.0.1\", \"::1\"])."
       },
       {
         "name": "laravel_rust_services",
-        "text": "A laravel-rust site gets DATABASE_URL and REDIS_URL from the group's services; MySQL, SQLite and S3 also need their Cargo feature on the laravel-rust crate. Laravel for Rust reads AWS_ENDPOINT while the s3 service sets AWS_ENDPOINT_URL, so .env must set AWS_ENDPOINT to that address. Laravel for Rust has no SMTP mailer, so mailpit catches none of its mail."
+        "text": "A laravel-rust site gets DATABASE_URL and REDIS_URL from the group's services; MySQL, SQLite and S3 also need their Cargo feature on the laravel-rust crate. Laravel Rust reads AWS_ENDPOINT while the s3 service sets AWS_ENDPOINT_URL, so .env must set AWS_ENDPOINT to that address. Laravel Rust has no SMTP mailer, so mailpit catches none of its mail."
+      },
+      {
+        "name": "laravel_rust_builds",
+        "text": "The Laravel Rust skeleton builds every app into one shared Cargo build-dir, so give each app its own package name in Cargo.toml; two apps both named laravel-rust-skeleton reuse each other's compiled code."
       }
     ]
   },
