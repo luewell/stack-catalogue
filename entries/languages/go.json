@@ -52,6 +52,9 @@
       "exposed": [
         "go"
       ],
+      "site_kinds": [
+        "laravel-go"
+      ],
       "version_arguments": [
         "version"
       ],
@@ -75,6 +78,29 @@
         "title": "Go with gofmt in the shell",
         "yaml": "group: shop\nruntimes:\n  go: {version: \"1.27\", commands: [gofmt]}\n",
         "gives": "Gives go and gofmt in the shell."
+      },
+      {
+        "title": "Laravel Go application",
+        "yaml": "group: shop\nruntimes:\n  go: \"1.27\"\n  node: \"24\"\nservices:\n  - {name: db, type: postgres, version: \"18\"}\nsites:\n  - {name: app, type: laravel-go}\n",
+        "gives": "Gives https://app.shop.test from npm run dev (server, queue worker, Vite), or from go run . when package.json has no dev script, with SERVER_HOST, SERVER_PORT, APP_URL and DATABASE_URL set, and go, node and npm in the shell."
+      }
+    ],
+    "notes": [
+      {
+        "name": "laravel_go_command",
+        "text": "A laravel-go site runs npm run dev when package.json has a dev script and go run . otherwise; Stack sets SERVER_HOST, SERVER_PORT and APP_URL, the site's https address, and these win over .env. npm run dev needs node pinned and npm install run first; an API without package.json is served by go run . alone."
+      },
+      {
+        "name": "laravel_go_build",
+        "text": "Laravel Go needs Go 1.27 or later. The first start of a laravel-go site may take up to 10 minutes while go run . downloads its modules and compiles the framework, and a request that wakes the site waits as long."
+      },
+      {
+        "name": "laravel_go_proxies",
+        "text": "Laravel Go trusts no proxy by default, so a request through Stack's proxy does not count as https until bootstrap/app.go sets m.Proxies = []string{\"127.0.0.1\", \"::1\"} inside Middleware."
+      },
+      {
+        "name": "laravel_go_services",
+        "text": "A laravel-go site gets DATABASE_URL and REDIS_URL from the group's services; the skeleton registers only the PostgreSQL driver, so MySQL and SQLite also need go.laravel.com/db/mysql or go.laravel.com/db/sqlite added to Drivers in bootstrap/app.go. Laravel Go reads AWS_ENDPOINT while the s3 service sets AWS_ENDPOINT_URL, so .env must set AWS_ENDPOINT to that address. Laravel Go has no SMTP mailer, so mailpit catches none of its mail."
       }
     ]
   },
