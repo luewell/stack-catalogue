@@ -15,16 +15,16 @@
     },
     "artifacts": {
       "darwin/arm64": {
-        "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20260825/cpython-{version}+20260825-aarch64-apple-darwin-install_only.tar.gz"
+        "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261201/cpython-{version}+20261201-aarch64-apple-darwin-install_only.tar.gz"
       },
       "linux/amd64": {
-        "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20260825/cpython-{version}+20260825-x86_64-unknown-linux-gnu-install_only.tar.gz"
+        "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261201/cpython-{version}+20261201-x86_64-unknown-linux-gnu-install_only.tar.gz"
       },
       "linux/arm64": {
-        "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20260825/cpython-{version}+20260825-aarch64-unknown-linux-gnu-install_only.tar.gz"
+        "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261201/cpython-{version}+20261201-aarch64-unknown-linux-gnu-install_only.tar.gz"
       },
       "windows/amd64": {
-        "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20260825/cpython-{version}+20260825-x86_64-pc-windows-msvc-install_only.tar.gz",
+        "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261201/cpython-{version}+20261201-x86_64-pc-windows-msvc-install_only.tar.gz",
         "paths": [
           "python.exe",
           "pythonw.exe",
@@ -41,7 +41,7 @@
         ]
       },
       "windows/arm64": {
-        "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20260825/cpython-{version}+20260825-aarch64-pc-windows-msvc-install_only.tar.gz",
+        "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261201/cpython-{version}+20261201-aarch64-pc-windows-msvc-install_only.tar.gz",
         "paths": [
           "python.exe",
           "pythonw.exe",
@@ -94,35 +94,285 @@
       "description": "Python 3.14, bug fixes until about October 2027, security fixes until October 2030",
       "artifacts": {
         "darwin/arm64": {
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20260825/cpython-3.14.7+20260825-aarch64-apple-darwin-install_only.tar.gz",
           "digest": {
             "algorithm": "sha256",
             "value": "4c4a4114bc35f9d76d194fd72f43d8375b2f30686ddfe6b40c9258cfe6c16e40"
           }
         },
         "linux/amd64": {
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20260825/cpython-3.14.7+20260825-x86_64-unknown-linux-gnu-install_only.tar.gz",
           "digest": {
             "algorithm": "sha256",
             "value": "d68dfa9c5d37afec0a4c8ffbf5c20d05d34492bd4561c94d7c3c7578e21a7f71"
           }
         },
         "linux/arm64": {
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20260825/cpython-3.14.7+20260825-aarch64-unknown-linux-gnu-install_only.tar.gz",
           "digest": {
             "algorithm": "sha256",
             "value": "bd5e9541a62fd1143270a38c2c1cdb94c7a1015c6d104aefa9e12ab5f80370b2"
           }
         },
         "windows/amd64": {
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20260825/cpython-3.14.7+20260825-x86_64-pc-windows-msvc-install_only.tar.gz",
           "digest": {
             "algorithm": "sha256",
             "value": "a8a93fcf897f4c6ea4d120cf4a7ee4f98779d33a432a65b1af36a589c2f3d36c"
           }
         },
         "windows/arm64": {
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20260825/cpython-3.14.7+20260825-aarch64-pc-windows-msvc-install_only.tar.gz",
           "digest": {
             "algorithm": "sha256",
             "value": "6984ef86cc3389bf7fa6b2376a3adaaca33cbd19e155bab9fcd2ed9c0ae96a79"
           }
         }
+      }
+    },
+    {
+      "support": "current",
+      "version": "3.13.18",
+      "description": "Python 3.13, security fixes only, until October 2029",
+      "artifacts": {
+        "darwin/arm64": {
+          "digest": {
+            "algorithm": "sha256",
+            "value": "2b0c3a141c5af9ea19383ecfc42fd52158e9ef74cfdaf5a18050534436bf27b1"
+          }
+        },
+        "linux/amd64": {
+          "digest": {
+            "algorithm": "sha256",
+            "value": "74476ed07c13f985dec8d55715c71154c1b2e88c9bcd0ef3c3ed39e8e14fef0c"
+          }
+        },
+        "linux/arm64": {
+          "digest": {
+            "algorithm": "sha256",
+            "value": "2607b2f0e8ba0147d54cd84ae1f046d5acaadf3f0450322fac9e03b35e87d283"
+          }
+        },
+        "windows/amd64": {
+          "digest": {
+            "algorithm": "sha256",
+            "value": "f8d22ea1ca7274e0f48910911c0082b5b0562b1dd254d1aafa56887a2b4eee10"
+          },
+          "paths": [
+            "python.exe",
+            "pythonw.exe",
+            "python3.dll",
+            "python313.dll",
+            "vcruntime140.dll",
+            "vcruntime140_1.dll",
+            "DLLs",
+            "Lib",
+            "Scripts",
+            "include",
+            "libs",
+            "LICENSE.txt"
+          ]
+        },
+        "windows/arm64": {
+          "digest": {
+            "algorithm": "sha256",
+            "value": "de58bd3391e4950085ad1886dee1969b0f290f7be6f81348e87e9606dc4f30bc"
+          },
+          "paths": [
+            "python.exe",
+            "pythonw.exe",
+            "python3.dll",
+            "python313.dll",
+            "vcruntime140.dll",
+            "vcruntime140_1.dll",
+            "DLLs",
+            "Lib",
+            "Scripts",
+            "include",
+            "libs",
+            "LICENSE.txt"
+          ]
+        }
+      }
+    },
+    {
+      "support": "current",
+      "version": "3.12.16",
+      "description": "Python 3.12, security fixes only, until October 2028",
+      "artifacts": {
+        "darwin/arm64": {
+          "digest": {
+            "algorithm": "sha256",
+            "value": "0e261d16dc690890b864c7e4895dd353b2b90d53177822ad3c16c5949e1417c2"
+          }
+        },
+        "linux/amd64": {
+          "digest": {
+            "algorithm": "sha256",
+            "value": "ed82eead6b80ced86c75b6c7ecaa204e2dc4cb5b780eea0475f68414595afe55"
+          }
+        },
+        "linux/arm64": {
+          "digest": {
+            "algorithm": "sha256",
+            "value": "e1ce94941e27f99e4cdbabdfe5e82d05a35b76afbae977b8531d4afcd35b2566"
+          }
+        },
+        "windows/amd64": {
+          "digest": {
+            "algorithm": "sha256",
+            "value": "67d952ecde2c1e0b8d1ccc2912944e44399a7b6d67e5d23184d63c8ae6e8f4fa"
+          },
+          "paths": [
+            "python.exe",
+            "pythonw.exe",
+            "python3.dll",
+            "python312.dll",
+            "vcruntime140.dll",
+            "vcruntime140_1.dll",
+            "DLLs",
+            "Lib",
+            "Scripts",
+            "include",
+            "libs",
+            "LICENSE.txt"
+          ]
+        },
+        "windows/arm64": {
+          "digest": {
+            "algorithm": "sha256",
+            "value": "7ffb7d79b434bfab843c3b7cdc4a9d23a723717735c21503dc3c3bae07a2dc99"
+          },
+          "paths": [
+            "python.exe",
+            "pythonw.exe",
+            "python3.dll",
+            "python312.dll",
+            "vcruntime140.dll",
+            "vcruntime140_1.dll",
+            "DLLs",
+            "Lib",
+            "Scripts",
+            "include",
+            "libs",
+            "LICENSE.txt"
+          ]
+        }
+      }
+    },
+    {
+      "support": "current",
+      "version": "3.11.18",
+      "description": "Python 3.11, security fixes only, until October 2027",
+      "artifacts": {
+        "darwin/arm64": {
+          "digest": {
+            "algorithm": "sha256",
+            "value": "653584400c79b3c1049634c07c37cf84c4068667aa9557f3e9cf3c045cd19bce"
+          }
+        },
+        "linux/amd64": {
+          "digest": {
+            "algorithm": "sha256",
+            "value": "5d3be3d499b5b68b95f06e310a1d79fddaad5012b0b657f292e649bda355b749"
+          }
+        },
+        "linux/arm64": {
+          "digest": {
+            "algorithm": "sha256",
+            "value": "31f663075b70b09f97363be3caa84dee1fc394735188f9db476355fe5fada6a9"
+          }
+        },
+        "windows/amd64": {
+          "digest": {
+            "algorithm": "sha256",
+            "value": "d43c7fd5ee3382cc92cdc4f7de18d075f9d8354565a7d47b2ca8d83ae0750e0d"
+          },
+          "paths": [
+            "python.exe",
+            "pythonw.exe",
+            "python3.dll",
+            "python311.dll",
+            "vcruntime140.dll",
+            "vcruntime140_1.dll",
+            "DLLs",
+            "Lib",
+            "Scripts",
+            "include",
+            "libs",
+            "LICENSE.txt"
+          ]
+        },
+        "windows/arm64": {
+          "digest": {
+            "algorithm": "sha256",
+            "value": "ab53bfe76f4ed005d02688cd13f991d5dc50b59790e353149090564f4820deb7"
+          },
+          "paths": [
+            "python.exe",
+            "pythonw.exe",
+            "python3.dll",
+            "python311.dll",
+            "vcruntime140.dll",
+            "vcruntime140_1.dll",
+            "DLLs",
+            "Lib",
+            "Scripts",
+            "include",
+            "libs",
+            "LICENSE.txt"
+          ]
+        }
+      }
+    },
+    {
+      "support": "end of life",
+      "version": "3.10.22",
+      "description": "Python 3.10, past end of life since October 2026",
+      "artifacts": {
+        "darwin/arm64": {
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261009/cpython-3.10.22+20261009-aarch64-apple-darwin-install_only.tar.gz",
+          "digest": {
+            "algorithm": "sha256",
+            "value": "02d1a66b5fe8676e6df5084f4e0b71779a4e6f1c46f192d3d3a12b7eb3a789ec"
+          }
+        },
+        "linux/amd64": {
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261009/cpython-3.10.22+20261009-x86_64-unknown-linux-gnu-install_only.tar.gz",
+          "digest": {
+            "algorithm": "sha256",
+            "value": "1780de9ddda04e956d2a4a0ad09b7f5667d92f4f12cd0881ec939de5d542903f"
+          }
+        },
+        "linux/arm64": {
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261009/cpython-3.10.22+20261009-aarch64-unknown-linux-gnu-install_only.tar.gz",
+          "digest": {
+            "algorithm": "sha256",
+            "value": "ad9fc572c8e67cae305de627433e3cb6d459cbe94711921d5b673766b5a20c72"
+          }
+        },
+        "windows/amd64": {
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261009/cpython-3.10.22+20261009-x86_64-pc-windows-msvc-install_only.tar.gz",
+          "digest": {
+            "algorithm": "sha256",
+            "value": "cb023e83e42d8937ba77c7cf83641083c3b81e88e1226e1c694a347ae1924d54"
+          },
+          "paths": [
+            "python.exe",
+            "pythonw.exe",
+            "python3.dll",
+            "python310.dll",
+            "vcruntime140.dll",
+            "vcruntime140_1.dll",
+            "DLLs",
+            "Lib",
+            "Scripts",
+            "include",
+            "libs",
+            "LICENSE.txt"
+          ]
+        },
+        "windows/arm64": null
       }
     }
   ]
